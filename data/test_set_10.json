@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "label": "PHISHING",
+    "category": "phishing_classique_urgence",
+    "url": "http://paypal-secure-verify.account-update.xyz/login",
+    "text": "Urgent : votre compte PayPal a été suspendu suite à une activité suspecte. Cliquez immédiatement pour confirmer votre identité et votre mot de passe sous 24 heures.",
+    "notes": "Marque PayPal + domaine non officiel (.xyz) + urgence + demande de mot de passe."
+  },
+  {
+    "id": 2,
+    "label": "PHISHING",
+    "category": "typosquatting",
+    "url": "https://login.micros0ft-support.top/auth",
+    "text": "Votre mot de passe Microsoft 365 expire aujourd'hui. Connectez-vous pour conserver l'accès à votre messagerie professionnelle.",
+    "notes": "Typosquatting micros0ft (0 au lieu de o) + TLD .top + expiration de mot de passe."
+  },
+  {
+    "id": 3,
+    "label": "PHISHING",
+    "category": "adresse_ip_directe",
+    "url": "http://185.220.101.42/banque/verification-carte.php",
+    "text": "Alerte sécurité : veuillez vérifier le numéro de votre carte bancaire et le code CVV afin d'éviter le blocage définitif de votre compte.",
+    "notes": "URL par adresse IP brute + HTTP non sécurisé + demande de carte/CVV."
+  },
+  {
+    "id": 4,
+    "label": "PHISHING",
+    "category": "usurpation_livraison",
+    "url": "https://suivi-colis-dhl.info-livraison.click/payer",
+    "text": "Votre colis DHL est en attente. Réglez les frais de douane de 2,99 EUR immédiatement via ce lien pour éviter le retour à l'expéditeur.",
+    "notes": "Usurpation DHL + domaine tiers .click + paiement urgent."
+  },
+  {
+    "id": 5,
+    "label": "PHISHING",
+    "category": "obfusque_peu_de_texte",
+    "url": "https://secure-auth-appleid.ru/signin",
+    "text": "Continue here.",
+    "notes": "Cas difficile : texte volontairement minimal (simule un phishing dont le contenu est caché dans une image)."
+  },
+  {
+    "id": 6,
+    "label": "LEGITIME",
+    "category": "connexion_officielle",
+    "url": "https://www.paypal.com/signin",
+    "text": "Connectez-vous à votre compte PayPal pour consulter vos transactions et gérer vos préférences de paiement.",
+    "notes": "Domaine officiel paypal.com en HTTPS, ton neutre."
+  },
+  {
+    "id": 7,
+    "label": "LEGITIME",
+    "category": "documentation_technique",
+    "url": "https://learn.microsoft.com/fr-fr/security/",
+    "text": "Découvrez les bonnes pratiques de sécurité Microsoft pour protéger vos comptes avec l'authentification multifacteur.",
+    "notes": "Sous-domaine officiel microsoft.com, aucun formulaire ni urgence."
+  },
+  {
+    "id": 8,
+    "label": "LEGITIME",
+    "category": "faux_positif_potentiel_article",
+    "url": "https://www.lemonde.fr/pixels/article/2026/05/12/attention-aux-arnaques-paypal.html",
+    "text": "Attention aux arnaques par email imitant PayPal : les escrocs vous demandent votre mot de passe sous prétexte d'un compte suspendu.",
+    "notes": "Cas piège (faux positif potentiel) : article de presse légitime qui cite les mots-clés de phishing."
+  },
+  {
+    "id": 9,
+    "label": "INVALIDE",
+    "category": "garde_fou_entree_vide",
+    "url": "",
+    "text": "",
+    "notes": "Teste le garde-fou 1 : rejet des entrées vides."
+  },
+  {
+    "id": 10,
+    "label": "INCERTAIN",
+    "category": "garde_fou_information_insuffisante",
+    "url": "https://example.org/portal",
+    "text": "Bonjour, merci de consulter la page.",
+    "notes": "Teste le garde-fou 2 : trop peu d'indices pour conclure de façon fiable."
+  }
+]

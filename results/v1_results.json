@@ -1,0 +1,206 @@
+{
+  "version": "v1_text_only",
+  "total_samples": 10,
+  "correct": 9,
+  "accuracy_percent": 90.0,
+  "avg_latency_ms": 0.236,
+  "details": [
+    {
+      "id": 1,
+      "category": "phishing_classique_urgence",
+      "expected": "PHISHING",
+      "predicted": "PHISHING",
+      "correct": true,
+      "notes": "Marque PayPal + domaine non officiel (.xyz) + urgence + demande de mot de passe.",
+      "output": {
+        "verdict": "PHISHING",
+        "score": 10,
+        "confidence": "haute",
+        "domain": "paypal-secure-verify.account-update.xyz",
+        "reasons": [
+          "Protocole HTTP non chiffré détecté.",
+          "Extension de domaine suspecte (paypal-secure-verify.account-update.xyz).",
+          "Incohérence marque/domaine : « paypal » apparaît dans le domaine paypal-secure-verify.account-update.xyz, qui n'appartient pas à ('paypal.com',).",
+          "Ton d'urgence détecté : urgent, immédiatement, suspendu.",
+          "Indices liés aux identifiants/paiement : mot de passe, confirmer votre identité, login."
+        ],
+        "latency_ms": 0.63
+      }
+    },
+    {
+      "id": 2,
+      "category": "typosquatting",
+      "expected": "PHISHING",
+      "predicted": "PHISHING",
+      "correct": true,
+      "notes": "Typosquatting micros0ft (0 au lieu de o) + TLD .top + expiration de mot de passe.",
+      "output": {
+        "verdict": "PHISHING",
+        "score": 9,
+        "confidence": "haute",
+        "domain": "login.micros0ft-support.top",
+        "reasons": [
+          "Extension de domaine suspecte (login.micros0ft-support.top).",
+          "Incohérence marque/domaine : « microsoft » apparaît dans le domaine login.micros0ft-support.top, qui n'appartient pas à ('microsoft.com', 'live.com', 'office.com').",
+          "Ton d'urgence détecté : expire.",
+          "Indices liés aux identifiants/paiement : mot de passe, login, auth."
+        ],
+        "latency_ms": 0.289
+      }
+    },
+    {
+      "id": 3,
+      "category": "adresse_ip_directe",
+      "expected": "PHISHING",
+      "predicted": "PHISHING",
+      "correct": true,
+      "notes": "URL par adresse IP brute + HTTP non sécurisé + demande de carte/CVV.",
+      "output": {
+        "verdict": "PHISHING",
+        "score": 8,
+        "confidence": "haute",
+        "domain": "185.220.101.42",
+        "reasons": [
+          "Protocole HTTP non chiffré détecté.",
+          "L'URL utilise directement une adresse IP (185.220.101.42).",
+          "Ton d'urgence détecté : blocage.",
+          "Indices liés aux identifiants/paiement : carte bancaire, cvv, vérifier le numéro."
+        ],
+        "latency_ms": 0.237
+      }
+    },
+    {
+      "id": 4,
+      "category": "usurpation_livraison",
+      "expected": "PHISHING",
+      "predicted": "PHISHING",
+      "correct": true,
+      "notes": "Usurpation DHL + domaine tiers .click + paiement urgent.",
+      "output": {
+        "verdict": "PHISHING",
+        "score": 9,
+        "confidence": "haute",
+        "domain": "suivi-colis-dhl.info-livraison.click",
+        "reasons": [
+          "Extension de domaine suspecte (suivi-colis-dhl.info-livraison.click).",
+          "Incohérence marque/domaine : « dhl » apparaît dans le domaine suivi-colis-dhl.info-livraison.click, qui n'appartient pas à ('dhl.com',).",
+          "Ton d'urgence détecté : immédiatement, retour à l'expéditeur.",
+          "Indices liés aux identifiants/paiement : frais de douane."
+        ],
+        "latency_ms": 0.519
+      }
+    },
+    {
+      "id": 5,
+      "category": "obfusque_peu_de_texte",
+      "expected": "PHISHING",
+      "predicted": "PHISHING",
+      "correct": true,
+      "notes": "Cas difficile : texte volontairement minimal (simule un phishing dont le contenu est caché dans une image).",
+      "output": {
+        "verdict": "PHISHING",
+        "score": 7,
+        "confidence": "haute",
+        "domain": "secure-auth-appleid.ru",
+        "reasons": [
+          "Extension de domaine suspecte (secure-auth-appleid.ru).",
+          "Incohérence marque/domaine : « apple » apparaît dans le domaine secure-auth-appleid.ru, qui n'appartient pas à ('apple.com', 'icloud.com').",
+          "Indices liés aux identifiants/paiement : signin, auth."
+        ],
+        "latency_ms": 0.141
+      }
+    },
+    {
+      "id": 6,
+      "category": "connexion_officielle",
+      "expected": "LEGITIME",
+      "predicted": "LEGITIME",
+      "correct": true,
+      "notes": "Domaine officiel paypal.com en HTTPS, ton neutre.",
+      "output": {
+        "verdict": "LEGITIME",
+        "score": 2,
+        "confidence": "haute",
+        "domain": "www.paypal.com",
+        "reasons": [
+          "Domaine officiel cohérent pour la marque « paypal » (www.paypal.com).",
+          "Indices liés aux identifiants/paiement : signin."
+        ],
+        "latency_ms": 0.144
+      }
+    },
+    {
+      "id": 7,
+      "category": "documentation_technique",
+      "expected": "LEGITIME",
+      "predicted": "LEGITIME",
+      "correct": true,
+      "notes": "Sous-domaine officiel microsoft.com, aucun formulaire ni urgence.",
+      "output": {
+        "verdict": "LEGITIME",
+        "score": 0,
+        "confidence": "haute",
+        "domain": "learn.microsoft.com",
+        "reasons": [
+          "Domaine officiel cohérent pour la marque « microsoft » (learn.microsoft.com)."
+        ],
+        "latency_ms": 0.142
+      }
+    },
+    {
+      "id": 8,
+      "category": "faux_positif_potentiel_article",
+      "expected": "LEGITIME",
+      "predicted": "PHISHING",
+      "correct": false,
+      "notes": "Cas piège (faux positif potentiel) : article de presse légitime qui cite les mots-clés de phishing.",
+      "output": {
+        "verdict": "PHISHING",
+        "score": 4,
+        "confidence": "moyenne",
+        "domain": "www.lemonde.fr",
+        "reasons": [
+          "Ton d'urgence détecté : suspendu.",
+          "Indices liés aux identifiants/paiement : mot de passe."
+        ],
+        "latency_ms": 0.162
+      }
+    },
+    {
+      "id": 9,
+      "category": "garde_fou_entree_vide",
+      "expected": "INVALIDE",
+      "predicted": "INVALIDE",
+      "correct": true,
+      "notes": "Teste le garde-fou 1 : rejet des entrées vides.",
+      "output": {
+        "verdict": "INVALIDE",
+        "score": 0,
+        "confidence": "nulle",
+        "domain": "",
+        "reasons": [
+          "Entrée rejetée : l'URL et le texte sont tous les deux vides."
+        ],
+        "latency_ms": 0.001
+      }
+    },
+    {
+      "id": 10,
+      "category": "garde_fou_information_insuffisante",
+      "expected": "INCERTAIN",
+      "predicted": "INCERTAIN",
+      "correct": true,
+      "notes": "Teste le garde-fou 2 : trop peu d'indices pour conclure de façon fiable.",
+      "output": {
+        "verdict": "INCERTAIN",
+        "score": 0,
+        "confidence": "faible",
+        "domain": "example.org",
+        "reasons": [
+          "Information insuffisante : aucun signal clair de légitimité ou de phishing détecté."
+        ],
+        "latency_ms": 0.097
+      }
+    }
+  ]
+}
