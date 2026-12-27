@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "label": "PHISHING",
+    "category": "typosquatting_1_pour_l",
+    "url": "https://paypa1-secure.com/account",
+    "text": "Merci de mettre à jour vos informations de paiement pour continuer à utiliser votre compte.",
+    "notes": "Erreur connue de la v1."
+  },
+  {
+    "id": 2,
+    "label": "PHISHING",
+    "category": "typosquatting_rn_pour_m",
+    "url": "https://rnicrosoft.com/account",
+    "text": "Votre session a pris fin. Reconnectez-vous pour retrouver vos fichiers et vos messages.",
+    "notes": "Erreur connue de la v1."
+  },
+  {
+    "id": 3,
+    "label": "PHISHING",
+    "category": "homographe_cyrillique",
+    "url": "https://pаypal.com/account",
+    "text": "Merci de mettre à jour vos informations de paiement pour continuer.",
+    "notes": "Erreur connue de la v1."
+  },
+  {
+    "id": 4,
+    "label": "PHISHING",
+    "category": "marque_inconnue",
+    "url": "https://biat-espace-client.com/verification",
+    "text": "Votre espace client BIAT doit être mis à jour. Merci de renseigner vos informations personnelles.",
+    "notes": "Erreur connue de la v1."
+  },
+  {
+    "id": 5,
+    "label": "PHISHING",
+    "category": "marque_inconnue_texte",
+    "url": "https://client-portail.com/a",
+    "text": "Netflix : votre paiement a été refusé. Mettez à jour vos informations de facturation pour continuer.",
+    "notes": "Erreur connue de la v1."
+  },
+  {
+    "id": 6,
+    "label": "PHISHING",
+    "category": "marque_dans_texte",
+    "url": "https://client-portail.com/a",
+    "text": "PayPal : votre paiement a été refusé. Mettez à jour vos informations de facturation pour continuer.",
+    "notes": "Erreur connue de la v1."
+  },
+  {
+    "id": 7,
+    "label": "PHISHING",
+    "category": "anglais",
+    "url": "https://account-review.com/a",
+    "text": "Your account has been locked. Please verify your password within 24 hours or it will be closed.",
+    "notes": "Erreur connue de la v1."
+  },
+  {
+    "id": 8,
+    "label": "PHISHING",
+    "category": "hebergement_tiers",
+    "url": "https://sites.google.com/view/connexion-compte",
+    "text": "Saisissez votre mot de passe et votre carte bancaire pour débloquer votre compte.",
+    "notes": "Erreur connue de la v1."
+  },
+  {
+    "id": 9,
+    "label": "PHISHING",
+    "category": "sans_texte",
+    "url": "https://client-portail.com/a",
+    "text": "",
+    "notes": "Erreur connue de la v1."
+  },
+  {
+    "id": 10,
+    "label": "LEGITIME",
+    "category": "domaine_national_google",
+    "url": "https://www.google.fr/search",
+    "text": "Résultats de recherche pour la météo à Tunis cette semaine, avec les prévisions détaillées.",
+    "notes": "Erreur connue de la v1."
+  },
+  {
+    "id": 11,
+    "label": "LEGITIME",
+    "category": "domaine_national_amazon",
+    "url": "https://www.amazon.de/",
+    "text": "Découvrez nos offres du jour sur les livres, la maison et l'électronique, livraison offerte.",
+    "notes": "Erreur connue de la v1."
+  },
+  {
+    "id": 12,
+    "label": "LEGITIME",
+    "category": "marque_dans_un_mot",
+    "url": "https://www.pineapple-recipes.com/tarte",
+    "text": "Une recette simple de tarte à l'ananas pour toute la famille, prête en une heure environ.",
+    "notes": "Erreur connue de la v1."
+  },
+  {
+    "id": 13,
+    "label": "LEGITIME",
+    "category": "connexion_site_inconnu",
+    "url": "https://github.com/login",
+    "text": "Connectez-vous à GitHub pour accéder à vos dépôts et collaborer avec votre équipe.",
+    "notes": "Erreur connue de la v1."
+  },
+  {
+    "id": 14,
+    "label": "LEGITIME",
+    "category": "officiel_avec_urgence",
+    "url": "https://www.paypal.com/fr/securite",
+    "text": "Votre carte bancaire enregistrée expire bientôt. Vous pouvez la mettre à jour dans votre compte.",
+    "notes": "Erreur connue de la v1."
+  },
+  {
+    "id": 15,
+    "label": "LEGITIME",
+    "category": "email_sans_url",
+    "url": "",
+    "text": "Rappel urgent : la réunion de projet est avancée à demain matin, merci de confirmer votre présence.",
+    "notes": "Erreur connue de la v1."
+  },
+  {
+    "id": 16,
+    "label": "INVALIDE",
+    "category": "url_ipv6_mal_formee",
+    "url": "http://[::1",
+    "text": "Texte quelconque.",
+    "notes": "Erreur connue de la v1."
+  },
+  {
+    "id": 17,
+    "label": "INVALIDE",
+    "category": "ip_impossible",
+    "url": "https://999.999.999.999/",
+    "text": "Texte quelconque.",
+    "notes": "Erreur connue de la v1."
+  },
+  {
+    "id": 18,
+    "label": "INVALIDE",
+    "category": "phrase_a_la_place_de_l_url",
+    "url": "ceci n'est pas une url.",
+    "text": "Texte quelconque.",
+    "notes": "Erreur connue de la v1."
+  }
+]

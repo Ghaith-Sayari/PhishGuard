@@ -13,7 +13,7 @@
 
 ---
 
-## 2. Fiche de validation du thème (à envoyer à l’enseignante)
+## 2. Fiche de validation du thème 
 
 - **Titre proposé** : *PhishGuard : Détecteur multimodal de phishing (URL/texte + capture d’écran)*
 - **Problème** : Les attaques de phishing contournent de plus en plus les filtres textuels classiques en utilisant des techniques visuelles (faux logos, pages composées d’images sans texte HTML, caractères homographes, urgence graphique).
@@ -67,7 +67,7 @@
 - **Auteurs** : Fujiao Ji, Doowon Kim
 - **Publication** : *arXiv:2511.09606*, novembre 2025
 - **Lien** : https://arxiv.org/abs/2511.09606
-- **Résumé** : Cette étude compare systématiquement plusieurs modalités d’entrée (**captures d’écran, logos, HTML et URL**) sur des modèles commerciaux et open-source (GPT-4o, Gemini 2.0 Flash, Qwen, Llama, DeepSeek-VL2). Elle montre que les captures d’écran excellent pour l’identification de marque, tout en mettant en lumière les limites et le coût de la fusion multimodale — exactement ce que nous voulons mesurer dans ce projet.
+- **Résumé** : Cette étude compare systématiquement plusieurs modalités d’entrée (**captures d’écran, logos, HTML et URL**) sur des modèles commerciaux et open-source (GPT-4.1, Gemini 2.0 Flash, Qwen, Llama, Janus, DeepSeek-VL2, R1). Elle montre que les captures d’écran excellent pour l’identification de marque, mais que combiner plusieurs modalités n'aide pas toujours et dégrade parfois les résultats — ce que nous voulons vérifier dans ce projet.
 
 ---
 
@@ -92,3 +92,26 @@ flowchart LR
 ```
 
 *(Les flèches en pointillés représentent la 2e modalité — capture d’écran — qui sera ajoutée en Partie 2.)*
+
+
+---
+
+## 6. Résultats de la version 1.1 (URL + texte)
+
+| Mesure | Jeu de 10 exemples |
+|---|---|
+| Réponses correctes | 8/10 |
+| Phishing détectés | 4/5 |
+| Fausses alertes | 1/3 |
+| Garde-fous corrects | 2/2 |
+
+**Les deux échecs :**
+- **Exemple 5** (URL neutre, texte minimal) : `INCERTAIN`. Le faux logo et le formulaire ne sont visibles que sur la page. C'est le cas que la capture d'écran doit résoudre.
+- **Exemple 8** (article de presse sur le phishing) : fausse alerte. Les règles repèrent les mots, pas l'intention de la page.
+
+## 7. Limites
+
+- Règles fixes et 6 marques connues : une marque absente de la liste n'est pas protégée.
+- 10 exemples écrits à la main : le score illustre le fonctionnement, il ne mesure pas une performance générale.
+- `data/robustesse.json` regroupe des erreurs connues de la v1, qui ont servi à la corriger. C'est un test de non-régression, pas une évaluation indépendante.
+- Un site légitime inconnu reçoit `INCERTAIN` : le système préfère ne pas conclure sans preuve.

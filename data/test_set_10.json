@@ -35,9 +35,9 @@
     "id": 5,
     "label": "PHISHING",
     "category": "obfusque_peu_de_texte",
-    "url": "https://secure-auth-appleid.ru/signin",
+    "url": "https://espace-client-portail.com/",
     "text": "Continue here.",
-    "notes": "Cas difficile : texte volontairement minimal (simule un phishing dont le contenu est caché dans une image)."
+    "notes": "Cas difficile : URL neutre et texte minimal, le faux logo et le formulaire ne sont visibles que sur la page. Échec attendu de la v1, à résoudre avec la capture d'écran."
   },
   {
     "id": 6,

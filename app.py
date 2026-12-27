@@ -1,4 +1,4 @@
-"""Interface Streamlit simple pour PhishGuard v1 (modalité texte + URL).
+"""Interface Streamlit simple pour PhishGuard v1.1 (modalité texte + URL).
 
 Lancement :
     streamlit run app.py
@@ -8,9 +8,9 @@ import streamlit as st
 
 from detector import analyze_text_and_url
 
-st.set_page_config(page_title="PhishGuard v1 — Détection de phishing", page_icon="🛡️")
+st.set_page_config(page_title="PhishGuard v1.1 — Détection de phishing", page_icon="🛡️")
 
-st.title("🛡️ PhishGuard v1 (Prototype — 1 modalité)")
+st.title("🛡️ PhishGuard v1.1 (Prototype — 1 modalité)")
 st.caption("Analyse d'une URL et d'un contenu textuel (email ou page web) avec deux garde-fous intégrés.")
 
 url = st.text_input("URL suspecte", placeholder="https://exemple.com/login")

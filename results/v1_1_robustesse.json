@@ -1,0 +1,380 @@
+{
+  "version": "v1.1_texte_url",
+  "jeu": "robustesse",
+  "metrics": {
+    "correct": 11,
+    "total": 18,
+    "phishing_detectes": "5/9",
+    "fausses_alertes": "0/6",
+    "phishing_juges_legitimes": 0,
+    "cas_juges_incertains": 7,
+    "precision": 1.0,
+    "rappel": 0.556,
+    "garde_fous_corrects": "3/3"
+  },
+  "latence_mediane_ms": 0.052,
+  "ablation": {
+    "url_seule": {
+      "correct": 9,
+      "total": 18,
+      "phishing_detectes": "3/9",
+      "fausses_alertes": "0/6",
+      "phishing_juges_legitimes": 0,
+      "cas_juges_incertains": 8,
+      "precision": 1.0,
+      "rappel": 0.333,
+      "garde_fous_corrects": "3/3"
+    },
+    "texte_seul": {
+      "correct": 1,
+      "total": 18,
+      "phishing_detectes": "1/9",
+      "fausses_alertes": "1/6",
+      "phishing_juges_legitimes": 0,
+      "cas_juges_incertains": 12,
+      "precision": 0.5,
+      "rappel": 0.111,
+      "garde_fous_corrects": "0/3"
+    }
+  },
+  "details": [
+    {
+      "id": 1,
+      "category": "typosquatting_1_pour_l",
+      "expected": "PHISHING",
+      "predicted": "PHISHING",
+      "correct": true,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "PHISHING",
+        "score": 5,
+        "confidence": "moyenne",
+        "domain": "paypa1-secure.com",
+        "reasons": [
+          "Le domaine paypa1-secure.com imite « paypal » sans lui appartenir.",
+          "Données sensibles évoquées : informations de paiement."
+        ],
+        "latency_ms": 0.073
+      }
+    },
+    {
+      "id": 2,
+      "category": "typosquatting_rn_pour_m",
+      "expected": "PHISHING",
+      "predicted": "PHISHING",
+      "correct": true,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "PHISHING",
+        "score": 3,
+        "confidence": "moyenne",
+        "domain": "rnicrosoft.com",
+        "reasons": [
+          "Le domaine rnicrosoft.com imite « microsoft » sans lui appartenir."
+        ],
+        "latency_ms": 0.065
+      }
+    },
+    {
+      "id": 3,
+      "category": "homographe_cyrillique",
+      "expected": "PHISHING",
+      "predicted": "PHISHING",
+      "correct": true,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "PHISHING",
+        "score": 7,
+        "confidence": "haute",
+        "domain": "pаypal.com",
+        "reasons": [
+          "Le domaine contient des lettres d'un autre alphabet qui imitent des lettres latines.",
+          "Le domaine pаypal.com imite « paypal » sans lui appartenir.",
+          "Données sensibles évoquées : informations de paiement."
+        ],
+        "latency_ms": 0.06
+      }
+    },
+    {
+      "id": 4,
+      "category": "marque_inconnue",
+      "expected": "PHISHING",
+      "predicted": "INCERTAIN",
+      "correct": false,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "INCERTAIN",
+        "score": 3,
+        "confidence": "faible",
+        "domain": "biat-espace-client.com",
+        "reasons": [
+          "L'URL mentionne une page de connexion ou de vérification.",
+          "Données sensibles évoquées : informations personnelles.",
+          "Information insuffisante pour conclure avec l'URL et le texte seuls."
+        ],
+        "latency_ms": 0.077
+      }
+    },
+    {
+      "id": 5,
+      "category": "marque_inconnue_texte",
+      "expected": "PHISHING",
+      "predicted": "INCERTAIN",
+      "correct": false,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "INCERTAIN",
+        "score": 2,
+        "confidence": "faible",
+        "domain": "client-portail.com",
+        "reasons": [
+          "Données sensibles évoquées : informations de facturation.",
+          "Information insuffisante pour conclure avec l'URL et le texte seuls."
+        ],
+        "latency_ms": 0.074
+      }
+    },
+    {
+      "id": 6,
+      "category": "marque_dans_texte",
+      "expected": "PHISHING",
+      "predicted": "PHISHING",
+      "correct": true,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "PHISHING",
+        "score": 4,
+        "confidence": "moyenne",
+        "domain": "client-portail.com",
+        "reasons": [
+          "Le texte cite « paypal », mais client-portail.com n'est pas un domaine officiel de la marque.",
+          "Données sensibles évoquées : informations de facturation."
+        ],
+        "latency_ms": 0.073
+      }
+    },
+    {
+      "id": 7,
+      "category": "anglais",
+      "expected": "PHISHING",
+      "predicted": "PHISHING",
+      "correct": true,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "PHISHING",
+        "score": 4,
+        "confidence": "moyenne",
+        "domain": "account-review.com",
+        "reasons": [
+          "Ton d'urgence : locked, within 24.",
+          "Données sensibles évoquées : password."
+        ],
+        "latency_ms": 0.072
+      }
+    },
+    {
+      "id": 8,
+      "category": "hebergement_tiers",
+      "expected": "PHISHING",
+      "predicted": "INCERTAIN",
+      "correct": false,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "INCERTAIN",
+        "score": 2,
+        "confidence": "faible",
+        "domain": "sites.google.com",
+        "reasons": [
+          "sites.google.com héberge des pages publiées par des tiers : le domaine ne prouve rien.",
+          "Données sensibles évoquées : mot de passe, carte bancaire.",
+          "Information insuffisante pour conclure avec l'URL et le texte seuls."
+        ],
+        "latency_ms": 0.043
+      }
+    },
+    {
+      "id": 9,
+      "category": "sans_texte",
+      "expected": "PHISHING",
+      "predicted": "INCERTAIN",
+      "correct": false,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "INCERTAIN",
+        "score": 0,
+        "confidence": "faible",
+        "domain": "client-portail.com",
+        "reasons": [
+          "Information insuffisante pour conclure avec l'URL et le texte seuls."
+        ],
+        "latency_ms": 0.045
+      }
+    },
+    {
+      "id": 10,
+      "category": "domaine_national_google",
+      "expected": "LEGITIME",
+      "predicted": "LEGITIME",
+      "correct": true,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "LEGITIME",
+        "score": 0,
+        "confidence": "haute",
+        "domain": "www.google.fr",
+        "reasons": [
+          "Domaine officiel de « google » (www.google.fr)."
+        ],
+        "latency_ms": 0.04
+      }
+    },
+    {
+      "id": 11,
+      "category": "domaine_national_amazon",
+      "expected": "LEGITIME",
+      "predicted": "LEGITIME",
+      "correct": true,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "LEGITIME",
+        "score": 0,
+        "confidence": "haute",
+        "domain": "www.amazon.de",
+        "reasons": [
+          "Domaine officiel de « amazon » (www.amazon.de)."
+        ],
+        "latency_ms": 0.041
+      }
+    },
+    {
+      "id": 12,
+      "category": "marque_dans_un_mot",
+      "expected": "LEGITIME",
+      "predicted": "INCERTAIN",
+      "correct": false,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "INCERTAIN",
+        "score": 0,
+        "confidence": "faible",
+        "domain": "www.pineapple-recipes.com",
+        "reasons": [
+          "Information insuffisante pour conclure avec l'URL et le texte seuls."
+        ],
+        "latency_ms": 0.075
+      }
+    },
+    {
+      "id": 13,
+      "category": "connexion_site_inconnu",
+      "expected": "LEGITIME",
+      "predicted": "INCERTAIN",
+      "correct": false,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "INCERTAIN",
+        "score": 1,
+        "confidence": "faible",
+        "domain": "github.com",
+        "reasons": [
+          "L'URL mentionne une page de connexion ou de vérification.",
+          "Information insuffisante pour conclure avec l'URL et le texte seuls."
+        ],
+        "latency_ms": 0.064
+      }
+    },
+    {
+      "id": 14,
+      "category": "officiel_avec_urgence",
+      "expected": "LEGITIME",
+      "predicted": "LEGITIME",
+      "correct": true,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "LEGITIME",
+        "score": 4,
+        "confidence": "haute",
+        "domain": "www.paypal.com",
+        "reasons": [
+          "Domaine officiel de « paypal » (www.paypal.com).",
+          "Ton d'urgence : expire.",
+          "Données sensibles évoquées : carte bancaire."
+        ],
+        "latency_ms": 0.039
+      }
+    },
+    {
+      "id": 15,
+      "category": "email_sans_url",
+      "expected": "LEGITIME",
+      "predicted": "INCERTAIN",
+      "correct": false,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "INCERTAIN",
+        "score": 2,
+        "confidence": "faible",
+        "domain": "",
+        "reasons": [
+          "Ton d'urgence : urgent.",
+          "Information insuffisante pour conclure avec l'URL et le texte seuls."
+        ],
+        "latency_ms": 0.029
+      }
+    },
+    {
+      "id": 16,
+      "category": "url_ipv6_mal_formee",
+      "expected": "INVALIDE",
+      "predicted": "INVALIDE",
+      "correct": true,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "INVALIDE",
+        "score": 0,
+        "confidence": "nulle",
+        "domain": "",
+        "reasons": [
+          "Entrée rejetée : URL invalide ('http://[::1')."
+        ],
+        "latency_ms": 0.003
+      }
+    },
+    {
+      "id": 17,
+      "category": "ip_impossible",
+      "expected": "INVALIDE",
+      "predicted": "INVALIDE",
+      "correct": true,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "INVALIDE",
+        "score": 0,
+        "confidence": "nulle",
+        "domain": "",
+        "reasons": [
+          "Entrée rejetée : URL invalide ('https://999.999.999.999/')."
+        ],
+        "latency_ms": 0.007
+      }
+    },
+    {
+      "id": 18,
+      "category": "phrase_a_la_place_de_l_url",
+      "expected": "INVALIDE",
+      "predicted": "INVALIDE",
+      "correct": true,
+      "notes": "Erreur connue de la v1.",
+      "output": {
+        "verdict": "INVALIDE",
+        "score": 0,
+        "confidence": "nulle",
+        "domain": "",
+        "reasons": [
+          "Entrée rejetée : URL invalide (\"ceci n'est pas une url.\")."
+        ],
+        "latency_ms": 0.005
+      }
+    }
+  ]
+}
