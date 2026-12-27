@@ -5,11 +5,11 @@
 
 ---
 
-## 1. Groupe (à compléter)
+## 1. Groupe
 
-- **Membre 1** : Nom Prénom — *(rôle suggéré : pipeline texte/URL & évaluation)*
-- **Membre 2** : Nom Prénom — *(rôle suggéré : pipeline visuel / VLM & garde-fous)*
-- **Membre 3** : Nom Prénom — *(rôle suggéré : interface, orchestration & déploiement)*
+- **Membre 1** : Ghaith Sayari — *(pipeline texte/URL & évaluation)*
+- **Membre 2** : Sahar Elloumi — *(pipeline visuel / VLM & garde-fous)*
+- **Membre 3** : Farah Grissa — *(interface, orchestration & déploiement)*
 
 ---
 
