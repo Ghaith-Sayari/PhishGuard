@@ -7,9 +7,9 @@
 
 ## 1. Groupe
 
-- **Membre 1** : Ghaith Sayari — *(pipeline texte/URL & évaluation)*
-- **Membre 2** : Sahar Elloumi — *(pipeline visuel / VLM & garde-fous)*
-- **Membre 3** : Farah Grissa — *(interface, orchestration & déploiement)*
+- **Membre 1** : Ghaith Sayari
+- **Membre 2** : Sahar Elloumi
+- **Membre 3** : Farah Grissa
 
 ---
 
